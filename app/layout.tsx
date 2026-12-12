@@ -1,6 +1,17 @@
 import type { ReactNode } from 'react'
+import type { Metadata } from 'next'
 import { SiteFrame } from '@/components/site-frame'
 import './globals.css'
+
+export const metadata: Metadata = {
+  title: 'Shivam Kumar Law Office',
+  description: 'Shivam Kumar Law Office',
+  icons: {
+    icon: '/images/shivam-kumar-law-office-logo.png',
+    shortcut: '/images/shivam-kumar-law-office-logo.png',
+    apple: '/images/shivam-kumar-law-office-logo.png',
+  },
+}
 
 export default function RootLayout({
   children,

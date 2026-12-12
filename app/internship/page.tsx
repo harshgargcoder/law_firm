@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ChamberHero } from '@/components/chamber-hero'
 import { PageFooter } from '@/components/site-frame'
 import { internships } from '@/lib/site-content'
@@ -25,7 +25,7 @@ const practiceAreas = [
 ] as const
 
 export default function InternshipPage() {
-  const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const resumeInputRef = useRef<HTMLInputElement>(null)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -45,12 +45,19 @@ export default function InternshipPage() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      setFile(e.target.files[0])
+      const selectedFile = e.target.files[0]
+      if (selectedFile.size > 5 * 1024 * 1024) {
+        setFile(null)
+        setStatus('error')
+        setErrorMessage('Please choose a CV/Resume smaller than 5MB.')
+        return
+      }
+      setFile(selectedFile)
       if (status === 'error') setStatus('idle')
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!formData.name || !formData.email || !formData.phone || !formData.practiceArea) {
       setStatus('error')
@@ -63,33 +70,35 @@ export default function InternshipPage() {
       return
     }
     setStatus('submitting')
-    // Simulate an API submit call.
-    if (submitTimerRef.current) {
-      clearTimeout(submitTimerRef.current)
-    }
-    const submittedFile = file
-    submitTimerRef.current = setTimeout(() => {
-      const savedApplications = JSON.parse(window.localStorage.getItem('law-office-internship-applications') || '[]')
-      savedApplications.push({
-        id: crypto.randomUUID(),
-        ...formData,
-        resumeName: submittedFile.name,
-        submittedAt: new Date().toISOString(),
-        status: 'pending',
+
+    try {
+      const resumeBase64 = await readFileAsBase64(file)
+      const response = await fetch('/api/internship', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: crypto.randomUUID(),
+          ...formData,
+          resumeName: file.name,
+          resumeType: file.type || 'application/octet-stream',
+          resumeBase64,
+        }),
       })
-      window.localStorage.setItem('law-office-internship-applications', JSON.stringify(savedApplications))
-      window.dispatchEvent(new Event('internship-application-updated'))
+      const result = await response.json() as { error?: string }
+      if (!response.ok) throw new Error(result.error || 'Unable to submit application.')
       setStatus('success')
-    }, 1500)
+    } catch (error) {
+      setStatus('error')
+      setErrorMessage(error instanceof Error ? error.message : 'Unable to submit application. Please try again.')
+    }
   }
 
-  useEffect(() => {
-    return () => {
-      if (submitTimerRef.current) {
-        clearTimeout(submitTimerRef.current)
-      }
-    }
-  }, [])
+  const closeSuccessModal = () => {
+    setFormData({ name: '', email: '', phone: '', practiceArea: '', coverLetter: '' })
+    setFile(null)
+    if (resumeInputRef.current) resumeInputRef.current.value = ''
+    setStatus('idle')
+  }
 
   return (
     <main className="site-shell">
@@ -142,13 +151,7 @@ export default function InternshipPage() {
           <div className="internship-form-card">
             <h3>Apply for Internship</h3>
             
-            {status === 'success' ? (
-              <div className="form-message form-message--success">
-                <h4>Application Submitted Successfully!</h4>
-                <p>Thank you for applying to Shivam Kumar Law Office. Our team will review your CV and get in touch with you shortly.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit}>
                 {status === 'error' && (
                   <div className="form-message form-message--error">
                     {errorMessage}
@@ -208,6 +211,7 @@ export default function InternshipPage() {
                         type="file"
                         id="resume"
                         name="resume"
+                        ref={resumeInputRef}
                         accept=".pdf,.doc,.docx"
                         onChange={handleFileChange}
                         className="form-file-input"
@@ -271,12 +275,34 @@ export default function InternshipPage() {
                   {status === 'submitting' ? 'Submitting Application...' : 'Submit Application'}
                 </button>
               </form>
-            )}
           </div>
         </div>
       </section>
 
+      {status === 'success' && (
+        <div className="submission-modal-backdrop" role="presentation">
+          <div className="submission-modal" role="dialog" aria-modal="true" aria-labelledby="submission-modal-title">
+            <div className="submission-modal__icon" aria-hidden="true">✓</div>
+            <h4 id="submission-modal-title">Form submitted successfully</h4>
+            <p>Thank you for applying. Our team will review your CV and get in touch with you shortly.</p>
+            <button type="button" className="button button--gold" onClick={closeSuccessModal}>OK</button>
+          </div>
+        </div>
+      )}
+
       <PageFooter />
     </main>
   )
+}
+
+function readFileAsBase64(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = String(reader.result)
+      resolve(result.includes(',') ? result.split(',')[1] : result)
+    }
+    reader.onerror = () => reject(new Error('Unable to read the uploaded CV.'))
+    reader.readAsDataURL(file)
+  })
 }

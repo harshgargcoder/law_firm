@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 
 type TeamMember = {
@@ -30,11 +31,16 @@ export function TeamFlipCard({ member, image }: { member: TeamMember; image: str
     >
       <div className="team-flip-card__inner">
         <div className="team-flip-card__face team-flip-card__front">
-          <div
-            className="team-flip-card__photo"
-            style={{ backgroundImage: `url(${image})` }}
-            aria-hidden="true"
-          />
+          <div className="team-flip-card__photo" aria-hidden="true">
+            <Image
+              src={image}
+              alt={member.name}
+              fill
+              loading="lazy"
+              sizes="(max-width: 800px) 92vw, 33vw"
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
+            />
+          </div>
           <h4>{member.name}</h4>
           <p>{member.role}</p>
           <small>{member.years}</small>

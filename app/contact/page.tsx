@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ChamberHero } from '@/components/chamber-hero'
 import { PageFooter } from '@/components/site-frame'
 
@@ -14,6 +15,17 @@ export default function ContactPage() {
       />
 
       <section className="section contact-banner contact-banner--page">
+        <div className="contact-banner__bg" aria-hidden="true">
+          <Image
+            src="/images/contact_office.webp"
+            alt=""
+            fill
+            loading="lazy"
+            sizes="100vw"
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+          />
+        </div>
+        <div className="contact-banner__overlay contact-banner__overlay--dark" aria-hidden="true" />
         <div className="contact-banner__content">
           <div className="contact-section-container">
             <div className="contact-info-column">

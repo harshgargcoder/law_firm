@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ChamberHero } from '@/components/chamber-hero'
 import { PageFooter } from '@/components/site-frame'
 import { chamberNotes, highlights, internships, shivamMilestones, team } from '@/lib/site-content'
@@ -23,7 +24,16 @@ export default function HomePage() {
 
       <section className="section story-grid story-grid--intro">
         <div className="story-panel story-panel--portrait">
-          <div className="story-panel__photo" style={{ backgroundImage: `url(${profileBg})` }} />
+          <div className="story-panel__photo">
+            <Image
+              src={profileBg}
+              alt="Mr. Shivam Kumar"
+              fill
+              loading="lazy"
+              sizes="(max-width: 800px) 100vw, 45vw"
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
+            />
+          </div>
           <div className="story-panel__accent" aria-hidden="true" />
         </div>
 
@@ -43,7 +53,16 @@ export default function HomePage() {
       </section>
 
       <section className="section quote-section">
-        <div className="quote-section__bg" style={{ backgroundImage: `url(${profileBg2})` }} />
+        <div className="quote-section__bg" aria-hidden="true">
+          <Image
+            src={profileBg2}
+            alt=""
+            fill
+            loading="lazy"
+            sizes="100vw"
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+          />
+        </div>
         <div className="quote-section__overlay" />
         <div className="quote-section__content">
           <p className="eyebrow">Senior advocate</p>
@@ -71,7 +90,16 @@ export default function HomePage() {
         </div>
 
         <div className="story-panel story-panel--visual">
-          <div className="story-panel__photo story-panel__photo--tall" style={{ backgroundImage: `url(${internshipBg})` }} />
+          <div className="story-panel__photo story-panel__photo--tall">
+            <Image
+              src={internshipBg}
+              alt="Legal research and internship mentoring"
+              fill
+              loading="lazy"
+              sizes="(max-width: 800px) 100vw, 50vw"
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
+            />
+          </div>
           <div className="story-panel__badge">Open for applications</div>
         </div>
       </section>
@@ -85,11 +113,16 @@ export default function HomePage() {
         <div className="team-strip">
           {team.map((member, index) => (
             <article className="team-strip__card" key={member.name}>
-              <div
-                className="team-strip__photo"
-                style={{ backgroundImage: `url(${index % 2 === 0 ? '/images/team_advocate_1.webp' : '/images/team_advocate_2.webp'})` }}
-                aria-hidden="true"
-              />
+              <div className="team-strip__photo" aria-hidden="true">
+                <Image
+                  src={index % 2 === 0 ? '/images/team_advocate_1.webp' : '/images/team_advocate_2.webp'}
+                  alt=""
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 800px) 92vw, 33vw"
+                  style={{ objectFit: 'cover', objectPosition: 'center' }}
+                />
+              </div>
               <h4>{member.name}</h4>
               <p>{member.role}</p>
             </article>
@@ -98,6 +131,17 @@ export default function HomePage() {
       </section>
 
       <section className="section contact-banner">
+        <div className="contact-banner__bg" aria-hidden="true">
+          <Image
+            src="/images/contact_office.webp"
+            alt=""
+            fill
+            loading="lazy"
+            sizes="100vw"
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+          />
+        </div>
+        <div className="contact-banner__overlay contact-banner__overlay--dark" aria-hidden="true" />
         <div className="contact-banner__content">
           <p className="eyebrow">Let's connect</p>
           <div className="contact-section-container">

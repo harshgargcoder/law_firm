@@ -1,6 +1,9 @@
 import { ChamberHero } from '@/components/chamber-hero'
 import { ClientFeedbackSection } from '@/components/client-feedback'
 import { PageFooter } from '@/components/site-frame'
+import { fetchPublicFeedback } from '@/lib/feedback'
+
+export const revalidate = 60
 
 const posts = [
   {
@@ -17,7 +20,9 @@ const posts = [
   },
 ]
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const { feedback, error } = await fetchPublicFeedback()
+
   return (
     <main className="site-shell">
       <ChamberHero
@@ -45,7 +50,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <ClientFeedbackSection />
+      <ClientFeedbackSection initialFeedback={feedback} initialError={error} />
 
       <PageFooter />
     </main>

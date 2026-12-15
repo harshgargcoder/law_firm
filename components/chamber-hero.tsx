@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { AnchorScrollLink } from '@/components/anchor-scroll-link'
 
 type ChamberHeroProps = {
@@ -23,11 +24,17 @@ export function ChamberHero({
 }: ChamberHeroProps) {
   return (
     <section className="chamber-hero section">
-      <div
-        className="chamber-hero__media"
-        style={{ backgroundImage: `url(${background})` }}
-        aria-hidden="true"
-      />
+      <div className="chamber-hero__media" aria-hidden="true">
+        <Image
+          src={background}
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          style={{ objectFit: 'cover', objectPosition: 'center' }}
+        />
+      </div>
       <div className="chamber-hero__overlay" aria-hidden="true" />
 
       <div className="chamber-hero__content">

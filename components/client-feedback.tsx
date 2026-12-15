@@ -1,25 +1,23 @@
 'use client'
 
 import { FormEvent, useEffect, useState } from 'react'
+import type { ClientFeedback } from '@/lib/feedback'
 
-export type ClientFeedback = {
-  id: string
-  name: string
-  email?: string
-  matter: string
-  message: string
-  rating: number
-  submittedAt: string
-  status: string
-}
+export type { ClientFeedback }
 
 export function readFeedback(): ClientFeedback[] {
   return []
 }
 
-export function ClientFeedbackSection() {
-  const [feedback, setFeedback] = useState<ClientFeedback[]>([])
-  const [loadError, setLoadError] = useState('')
+export function ClientFeedbackSection({
+  initialFeedback = [],
+  initialError = '',
+}: {
+  initialFeedback?: ClientFeedback[]
+  initialError?: string
+} = {}) {
+  const [feedback, setFeedback] = useState<ClientFeedback[]>(initialFeedback)
+  const [loadError, setLoadError] = useState(initialError)
   const [showConfirmation, setShowConfirmation] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -36,10 +34,10 @@ export function ClientFeedbackSection() {
   }
 
   useEffect(() => {
-    void loadFeedback()
-    const timer = window.setInterval(() => void loadFeedback(), 30000)
-    return () => window.clearInterval(timer)
-  }, [])
+    if (initialFeedback.length === 0 && !initialError) {
+      void loadFeedback()
+    }
+  }, [initialFeedback.length, initialError])
 
   const visibleFeedback = feedback.filter((item) => item.status !== 'Deleted' && item.status !== 'Rejected' && item.name.trim() && item.message.trim())
   const averageRating = visibleFeedback.length ? visibleFeedback.reduce((total, item) => total + item.rating, 0) / visibleFeedback.length : 0

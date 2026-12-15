@@ -43,6 +43,11 @@ export function SiteFrame({
   useEffect(() => {
     setMobileMenuOpen(false)
 
+    if (!pathname.startsWith('/admin') && window.sessionStorage.getItem('sklo-admin-active') === '1') {
+      window.sessionStorage.removeItem('sklo-admin-active')
+      void fetch('/api/admin/logout', { method: 'POST', keepalive: true })
+    }
+
     // Dynamic Scroll-Driven CSS Variables
     let frameId: number | null = null
 
@@ -75,12 +80,13 @@ export function SiteFrame({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed')
+            observer.unobserve(entry.target)
           }
         })
       },
       { 
         threshold: 0.05, 
-        rootMargin: '0px 0px -40px 0px' 
+        rootMargin: '0px 0px -20px 0px' 
       }
     )
 
@@ -97,11 +103,16 @@ export function SiteFrame({
       '.internship-form-card'
     ]
 
+    const viewportThreshold = window.innerHeight * 0.96
     const elements = document.querySelectorAll(selectors.join(', '))
     elements.forEach((el) => {
-      el.classList.remove('is-revealed')
       el.classList.add('reveal-item')
-      observer.observe(el)
+      if (el.getBoundingClientRect().top < viewportThreshold) {
+        el.classList.add('is-revealed')
+      } else {
+        el.classList.remove('is-revealed')
+        observer.observe(el)
+      }
     })
 
     return () => {
@@ -129,10 +140,11 @@ export function SiteFrame({
             <Image
               src="/images/shivam-kumar-law-office-logo.webp"
               alt="Shivam Kumar Law Office logo"
-              width={52}
-              height={52}
+              width={491}
+              height={625}
               priority
               className="topbar__brand-logo"
+              style={{ width: 'auto' }}
             />
             <div className="topbar__brand-copy">
               <p>Shivam Kumar</p>

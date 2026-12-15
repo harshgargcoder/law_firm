@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { AdminLogoutButton } from '@/components/admin-logout-button'
 import { ClientFeedback } from '@/components/client-feedback'
 
 type InternshipApplication = { id: string; name: string; email: string; practiceArea: string; resumeName: string; submittedAt: string; status: string }
@@ -47,10 +48,8 @@ export default function AdminDashboardPage() {
   const shortlistedApplications = applications.filter((item) => item.status === 'Shortlisted').length
   const interviewingApplications = applications.filter((item) => item.status === 'Interviewing').length
 
-  return <main className="admin-dashboard">
-    <aside className="admin-dashboard__sidebar"><a href="/admin" className="admin-dashboard__brand"><span>SK</span><strong>SHIVAM KUMAR<small>LAW OFFICE</small></strong></a><p className="admin-dashboard__label">Workspace</p><nav className="admin-dashboard__nav" aria-label="Admin navigation"><a className="is-active" href="#overview">Overview</a><a href="/admin/reviews">Feedback reviews{newFeedback + inReviewFeedback > 0 && <b>{newFeedback + inReviewFeedback}</b>}</a><a href="/admin/applications">Applications</a><a href="/blog">View website</a></nav><div className="admin-dashboard__sidebar-note"><span>ADMIN PANEL</span><p>Review client feedback and internship applications.</p></div></aside>
-    <section className="admin-dashboard__main" id="overview">
-      <header className="admin-dashboard__header"><div><p className="admin-dashboard__eyebrow">Admin workspace</p><h1>Good morning, Shivam.</h1><p>Here&apos;s what needs your attention today.</p></div><div className="admin-dashboard__profile"><span>SK</span><strong>Admin</strong></div></header>
+  return <section className="admin-dashboard__main" id="overview">
+      <header className="admin-dashboard__header"><div><p className="admin-dashboard__eyebrow">Admin workspace</p><h1>Good morning, Shivam.</h1><p>Here&apos;s what needs your attention today.</p></div><div className="admin-dashboard__profile"><span>SK</span><strong>Admin</strong><AdminLogoutButton /></div></header>
 
       <div className="admin-dashboard__stats"><article><span className="admin-dashboard__stat-icon admin-dashboard__stat-icon--mail" aria-hidden="true" /><p>New feedback</p><strong>{newFeedback}</strong><small>New submissions</small></article><article><span className="admin-dashboard__stat-icon admin-dashboard__stat-icon--check" aria-hidden="true" /><p>In review</p><strong>{inReviewFeedback}</strong><small>Needs attention</small></article><article><span className="admin-dashboard__stat-icon admin-dashboard__stat-icon--apps" aria-hidden="true" /><p>Applications</p><strong>{applications.length}</strong><small>Submitted applications</small></article><article><span className="admin-dashboard__stat-icon admin-dashboard__stat-icon--sync" aria-hidden="true" /><p>Resolved feedback</p><strong>{resolvedFeedback}</strong><small>Completed reviews</small></article></div>
 
@@ -62,5 +61,4 @@ export default function AdminDashboardPage() {
         <section className="admin-dashboard__panel admin-dashboard__panel--wide" id="applications"><div className="admin-dashboard__panel-title"><div><p>People &amp; culture</p><h2>Internship applications</h2></div><a href="/admin/applications">Review applications →</a></div>{applications.length === 0 ? <p className="admin-dashboard__empty">No internship applications have been submitted yet.</p> : <div className="admin-dashboard__pipeline"><div><strong>{applications.length}</strong><span>Total applications</span></div><div><strong>{pendingApplications}</strong><span>Pending review</span></div><div><strong>{shortlistedApplications}</strong><span>Shortlisted</span></div><div><strong>{interviewingApplications}</strong><span>Interviews</span></div></div>}</section>
       </div>
     </section>
-  </main>
 }

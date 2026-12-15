@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { ChamberHero } from '@/components/chamber-hero'
 import { PageFooter } from '@/components/site-frame'
@@ -121,7 +122,16 @@ export default function InternshipPage() {
         </div>
 
         <div className="story-panel story-panel--visual">
-          <div className="story-panel__photo story-panel__photo--tall" style={{ backgroundImage: 'url(/images/internship_study.webp)' }} />
+          <div className="story-panel__photo story-panel__photo--tall">
+            <Image
+              src="/images/internship_study.webp"
+              alt="Legal research and internship mentoring"
+              fill
+              loading="lazy"
+              sizes="(max-width: 800px) 100vw, 50vw"
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
+            />
+          </div>
           <div className="story-panel__badge">Open for applications</div>
         </div>
       </section>

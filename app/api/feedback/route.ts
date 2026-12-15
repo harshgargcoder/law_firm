@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { cookies } from 'next/headers'
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from '@/lib/admin-auth'
 
@@ -49,5 +50,6 @@ async function sendFeedback_(request: Request, action: string, adminOnly: boolea
   })
   const result = await response.json() as { ok?: boolean; error?: string }
   if (!response.ok || result.ok !== true) return NextResponse.json({ error: result.error || 'Unable to save feedback.' }, { status: 502 })
+  revalidatePath('/blog')
   return NextResponse.json({ ok: true })
 }

@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   title: 'Shivam Kumar Law Office',
   description: 'Shivam Kumar Law Office',
   icons: {
-    icon: '/images/shivam-kumar-law-office-logo.png',
-    shortcut: '/images/shivam-kumar-law-office-logo.png',
-    apple: '/images/shivam-kumar-law-office-logo.png',
+    icon: '/images/shivam-kumar-law-office-logo.webp',
+    shortcut: '/images/shivam-kumar-law-office-logo.webp',
+    apple: '/images/shivam-kumar-law-office-logo.webp',
   },
 }
 

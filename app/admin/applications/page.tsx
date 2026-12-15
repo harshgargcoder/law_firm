@@ -49,7 +49,7 @@ export default function AdminApplicationsPage() {
   const statusClass = (status: string) => `admin-application-status admin-application-status--${status.toLowerCase().replaceAll(' ', '-')}`
 
   return (
-    <main className="admin-reviews-page">
+    <section className="admin-dashboard__main admin-reviews-page">
       <header className="admin-reviews-header">
         <div>
           <p className="eyebrow">People &amp; culture</p>
@@ -57,9 +57,9 @@ export default function AdminApplicationsPage() {
           <p>Applications fetched live from the Google Sheet.</p>
         </div>
         <div className="admin-reviews-header__links">
-          <button type="button" className="admin-reviews-back" onClick={() => void loadApplications()}>Refresh applications</button>
-          <a className="admin-reviews-back" href="/admin">← Admin dashboard</a>
-          <a className="admin-reviews-back" href="/internship">View public form →</a>
+          <button type="button" className="admin-reviews-back" onClick={() => void loadApplications()}>↻ Refresh</button>
+          <a className="admin-reviews-back" href="/admin">← Dashboard</a>
+          <a className="admin-reviews-back" href="/internship">Public form →</a>
         </div>
       </header>
 
@@ -94,6 +94,6 @@ export default function AdminApplicationsPage() {
           </article>
         ))}
       </section>
-    </main>
+    </section>
   )
 }

@@ -1010,30 +1010,30 @@ body {
 
 .chamber-hero__content .eyebrow {
   color: #fff;
-  margin-bottom: 12px;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
 }
 
+.chamber-hero__content h1,
 .chamber-hero__content h2 {
   margin: 0;
-  font-size: clamp(3.2rem, 7vw, 6.6rem);
-  line-height: 0.94;
-  text-transform: uppercase;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.08;
   font-family: Georgia, 'Times New Roman', serif;
-  text-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
 }
 
 .chamber-hero__content .hero__lede {
-  max-width: 720px;
-  margin: 14px auto 0;
-  font-size: clamp(1rem, 1.75vw, 1.16rem);
-  line-height: 1.7;
+  max-width: 700px;
+  margin: 12px auto 0;
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  line-height: 1.6;
   letter-spacing: 0.01em;
 }
 
 .chamber-hero__content .hero__actions {
-  margin-top: 20px;
+  margin-top: 22px;
   justify-content: center;
 }
 
@@ -1724,8 +1724,9 @@ body {
     width: min(100% - 28px, 1040px);
   }
 
+  .chamber-hero__content h1,
   .chamber-hero__content h2 {
-    font-size: clamp(2.9rem, 12vw, 4.9rem);
+    font-size: clamp(2rem, 8vw, 3rem);
   }
 
   .story-grid,
@@ -2272,8 +2273,9 @@ body {
     letter-spacing: 0.18em;
   }
 
+  .chamber-hero__content h1,
   .chamber-hero__content h2 {
-    font-size: clamp(2.4rem, 10vw, 4.8rem);
+    font-size: clamp(1.85rem, 8vw, 2.75rem);
   }
 
   .chamber-hero__content .hero__lede {
@@ -2527,6 +2529,7 @@ body {
 
   .section-card__header h3,
   .story-panel--text h3,
+  .chamber-hero__content h1,
   .chamber-hero__content h2,
   .intro-card h3,
   .profile__copy h3,
